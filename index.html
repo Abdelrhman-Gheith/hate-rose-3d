@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Hate You — 3D Generative Blooming Rose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="spotlight-backdrop" aria-hidden="true"></div>
+  <canvas id="rose-canvas" aria-label="Interactive 3D blooming rose made of 25,000 floating text particles"></canvas>
+
+  <div class="ui-hint" aria-hidden="true">Drag to orbit · Scroll to zoom</div>
+
+  <footer class="control-bar" role="region" aria-label="Rose bloom controls">
+    <div class="control-group bloom-control">
+      <div class="label-row">
+        <label for="bloom-slider" class="control-label">Bloom</label>
+        <output id="bloom-value" for="bloom-slider" class="control-value">0%</output>
+      </div>
+      <input
+        id="bloom-slider"
+        class="bloom-slider"
+        type="range"
+        min="0"
+        max="100"
+        step="0.5"
+        value="0"
+        aria-label="Bloom percentage"
+      />
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <button id="replay-btn" class="btn btn-replay" type="button">
+      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>Replay Bloom</span>
+    </button>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="focus-toggle" role="group" aria-label="Text focus mode">
+      <button id="mode-mix-btn" class="mode-btn is-active" type="button" data-mode="mix" aria-pressed="true">
+        Multilingual Mix
+      </button>
+      <button id="mode-focus-btn" class="mode-btn" type="button" data-mode="focus" aria-pressed="false">
+        100% I hate you
+      </button>
+    </div>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
